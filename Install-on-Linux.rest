@@ -1,0 +1,31 @@
+Installation with a package manager
+===================================
+
+.. todo::
+
+    No binary packages are available at the moment for Linux.
+
+Install from sources
+====================
+
+Requirements
+-------------
+In order to build the plugins you need the following tools 
+
+* cmake
+* gcc
+* make
+
+Additionally the following libraries along with their header files must be installed
+
+* LZ4 (for Bitshuffle and LZ4 plugin)
+* BZ2 (for the BZIP2 plugin)
+* HDF5 (for all plugins)
+
+Build
+-----
+
+Download the release tarball or clone the repository
+
+Install
+-------
