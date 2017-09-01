@@ -1,26 +1,53 @@
-Installation with a package manager
-===================================
-
-.. todo::
-
-    No binary packages are available at the moment for Linux.
-
-Install from sources
+General requirements
 ====================
 
-Requirements
--------------
-In order to build the plugins you need the following tools 
+Required tools
+--------------
 
-* cmake
-* gcc
-* make
+* `cmake`_ to configure and run the build
+* gcc on Linux or MS Visual Studio on Windows (tested with VS 2015)
+* `conan`_ if library dependencies cannot be satisfied by your Linux distribution. On Windows using `conan`_ is 
+  the recommended procedure to build the code.
 
-Additionally the following libraries along with their header files must be installed
+.. _cmake: https://cmake.org/
+.. _conan: https://www.conan.io/
 
-* LZ4 (for Bitshuffle and LZ4 plugin)
-* BZ2 (for the BZIP2 plugin)
-* HDF5 (for all plugins)
+Libraries
+---------
+
+The required libraries depend on the filter plugins which should be built and installed
+
+* `LZ4`_ (for the LZ4 and bitshuffle plugin)
+* `BZIP2`_ (for the BZIP2 plugin)
+* `HDF5`_ is required for all plugins
+* `ZLIB`_ which is a dependency of HDF5
+
+.. _LZ4: https://github.com/lz4/lz4
+.. _BZIP2: http://www.bzip.org/
+.. _HDF5: https://www.hdfgroup.org/
+.. _ZLIB: https://zlib.net/
+
+CMake flags common for Linux and Windows
+----------------------------------------
+
+By default all plugins are disabled. To enable a particular plugin define the appropriate Cmake variable 
+either on the command line or via the GUI tool to `ON`
+
+* `ENABLE_LZ4_PLUGIN=ON` - enable the LZ4 plugin
+* `ENABLE_BITSHUFFLE_PLUGIN=ON` - enable the bitshuffle plugin
+* `ENABLE_BZIP2_PLUGIN=ON` - enables the BZIP2 plugin
+
+There are some additional variables you may want to use 
+
+* `CMAKE_BUILD_TYPE` - this variable is mandatory and should be set to `Debug` or `Release`
+* `ENABLE_CONAN` - set this to `ON` if you want to use `conan` to resolve library dependencies.
+
+Install on Linux
+================
+
+
+Obtaining the sources
+=====================
 
 Build
 -----
