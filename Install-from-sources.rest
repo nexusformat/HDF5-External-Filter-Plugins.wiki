@@ -41,18 +41,58 @@ There are some additional variables you may want to use
 
 * `CMAKE_BUILD_TYPE` - this variable is mandatory and should be set to `Debug` or `Release`
 * `ENABLE_CONAN` - set this to `ON` if you want to use `conan` to resolve library dependencies.
+* `CMAKE_INSTALL_PREFIX` - prefix below which to install the plugins
 
-Install on Linux
-================
+Obtain the sources
+------------------
 
+You can either download a release tarball from the github project or clone the repository directly. 
 
-Obtaining the sources
-=====================
+Build on Linux
+==============
+Most modern Linux distributions have sufficiently recent versions of the required libraries and tools 
+in their repositories. Thus installing the dependencies should be easy. The general assumption on Linux 
+is that your system is set up in reasonably standard compliant way. 
 
-Build
------
+To build the code create a build directory with 
 
-Download the release tarball or clone the repository
+.. code-block:: bash
 
-Install
--------
+   $ mkdir plugins_build
+   $ cd plugins_build
+
+and run `cmake` from within this directory 
+
+.. code-block:: bash 
+
+   plugins_build: $ cmake -DENABLE_LZ4_PLUGIN=ON -DENABLE_BITSHUFFLE_PLUGIN=ON \
+                          -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/hdf5
+
+A subsequent call to `make` should build the code
+
+.. code-block:: bash
+
+   plugins_build: $ make
+
+to run the tests use the `test` target 
+
+.. code-block:: bash 
+
+   plugins_buid: $ make test
+
+Installation
+------------
+
+Installation is done via the `install` target
+
+.. code-block:: bash
+
+   plugins_build: $ make install
+
+which will install the plugins into `CMAKE_INSTALL_PREFIX/lib/plugins` for the above example this would be
+`/opt/hdf5/lib/plugins`. In order to use the plugins you also have to set the `HDF5_PLUGIN_PATH` environment
+variable to this path. So for the above example use 
+
+.. code-block:: bash
+
+   plugins_build: $ export HDF5_PLUGIN_PATH=/opt/hdf5/lib/plugins
