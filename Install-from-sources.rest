@@ -96,3 +96,11 @@ variable to this path. So for the above example use
 .. code-block:: bash
 
    plugins_build: $ export HDF5_PLUGIN_PATH=/opt/hdf5/lib/plugins
+
+Build on Windows
+================
+
+Provided you have all tools installed the general problem on Windows is to obtain the required 
+libraries to build the software. 
+
+TODO
